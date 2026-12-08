@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Passagem de Visita · Clínica Médica</title>
+<style>
+:root{--bg:#f4f6f8;--card:#fff;--tx:#14202b;--mu:#5d6b78;--bd:#d9e0e6;--ac:#0b6e6e;--acs:#dff1f0;--rd:#c0392b;--rds:#fbe5e2;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1519;--card:#18222a;--tx:#e7eef3;--mu:#93a3b0;--bd:#2c3a45;--ac:#4fc3bd;--acs:#16373a;--rd:#ff8a7a;--rds:#3b1f1c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1519;--card:#18222a;--tx:#e7eef3;--mu:#93a3b0;--bd:#2c3a45;--ac:#4fc3bd;--acs:#16373a;--rd:#ff8a7a;--rds:#3b1f1c;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--card)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--card);border-bottom:1px solid var(--bd)}
+.sp{flex:1}
+main{max-width:1100px;margin:0 auto;padding:12px}
+button{font:inherit;cursor:pointer}
+.btn{padding:8px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:8px}
+.pr{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+.rd{color:var(--rd);border-color:var(--rd)}
+input,textarea,select{font:inherit;font-size:16px;width:100%;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx)}
+textarea{min-height:56px;resize:vertical;field-sizing:content}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px;cursor:pointer}
+.ch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.bed{background:var(--acs);color:var(--ac);font-weight:700;border-radius:8px;padding:2px 9px}
+.d{margin-left:auto;font-weight:700;color:var(--ac)}
+.hd{margin:6px 0;color:var(--mu);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--acs);color:var(--ac);margin:2px 4px 2px 0}
+.chip.bad{background:var(--rds);color:var(--rd)}
+.mu{color:var(--mu)}
+.st{margin:0 0 10px;color:var(--mu);font-size:13px}
+.foot{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:12px;margin-bottom:10px}
+.sec summary{padding:12px;font-weight:700;cursor:pointer}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:0 12px 12px}
+.f.w{grid-column:1/-1}
+label{font-size:12px;color:var(--mu);display:block}
+label input,label textarea{margin-top:3px}
+.qk{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.qk button{font-size:12px;padding:3px 8px;border-radius:99px;border:1px solid var(--bd);background:var(--bg);color:var(--mu)}
+.dih{font-size:22px;font-weight:700;color:var(--ac);padding-top:4px}
+.sc{overflow-x:auto;margin-bottom:8px}
+table{border-collapse:collapse}th{font-size:12px;color:var(--mu);text-align:left;padding:2px 4px}td{padding:2px}
+td input{width:70px;padding:6px}td input[type=date]{width:136px}
+td input.ab{border-color:var(--rd);color:var(--rd);font-weight:700}
+.tr{margin-top:8px}
+.row{display:flex;gap:6px;margin:5px 0;align-items:center}
+.row input,.row select{min-width:0;flex:1}.row select{flex:none;width:auto}
+.row input[type=checkbox]{flex:none;width:22px;height:22px}
+.row.dn input:not([type=checkbox]){text-decoration:line-through;opacity:.55}
+.row button{padding:6px 10px;border:1px solid var(--bd);background:var(--card);color:var(--mu);border-radius:8px}
+.hs{padding:0 12px 12px}.hs p{margin:6px 0;font-size:14px}
+.sum article{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin-bottom:12px}
+.sum p{margin:6px 0}.sum article p:first-child{font-size:17px;color:var(--ac)}
+.mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+</style></head><body>
+<header class="top" id="top"></header><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s);
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const TODAY=iso(new Date()),br=d=>d?d.split('-').reverse().join('/'):'';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const g=(o,k)=>k.split('.').reduce((a,b)=>a&&a[b],o)||'';
+const st=(o,k,v)=>{const a=k.split('.'),l=a.pop();a.reduce((x,y)=>x[y]=x[y]||{},o)[l]=v};
+const dih=p=>p.dtInt?Math.floor((new Date(TODAY+'T00:00')-new Date(p.dtInt+'T00:00'))/864e5)+1:'?';
+const newP=()=>({id:Date.now()+Math.random().toString(36).slice(2,6),nome:'',idade:'',leito:'',dtInt:TODAY,vit:{},ef:{},labs:[],meds:[],pend:[],hist:[]});
+let S={p:[],v:'painel',id:null,q:''};
+try{S.p=JSON.parse(localStorage.getItem('visita-cm')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('visita-cm',JSON.stringify(S.p))}catch(e){}};
+const QK={eg:['BEG','REG','MEG','LOTE','Corado','Hipocorado +/4+','Desidratado +/4+','Afebril'],
+dieta:['Boa aceitação VO','Aceitação parcial','Recusa','Dieta por SNE','Jejum'],
+diurese:['Preservada','Oligúria','Anúria','SVD citrino','Urina concentrada'],
+evac:['Presente','Ausente há __ dias','Líquidas','Melena','Fralda'],
+'ef.cv':['RCR 2T BNF s/ sopros','Bulhas hipofonéticas','Taquicárdico','TEC <3s'],
+'ef.resp':['MV+ s/ RA','MV ↓ globalmente','Estertores','Sibilos','Roncos','Musculatura acessória'],
+'ef.abd':['Flácido, indolor, RHA+','Distendido, timpânico','Dor à palpação','Sem VMG','Sem peritonismo'],
+'ef.neuro':['Glasgow 15','Lúcido e orientado','Sonolento','Confuso','Sem déficit focal'],
+'ef.ext':['Sem edema, TEC <3s','Edema 1+/4+ MMII','Sem sinais de TVP']};
+const LC=[['d','Data','date'],['hb','Hb'],['leu','Leuco'],['plq','Plaq'],['ur','Ur'],['cr','Cr'],['na','Na'],['k','K'],['pcr','PCR']];
+const NM={hb:'Hb',leu:'Leuco',plq:'Plaq',ur:'Ur',cr:'Cr',na:'Na',k:'K',pcr:'PCR'};
+const AB={hb:x=>x<12,leu:x=>x>11000||x<4000,plq:x=>x<150000,ur:x=>x>50,cr:x=>x>1.2,na:x=>x<135||x>145,k:x=>x<3.5||x>5.5,pcr:x=>x>10};
+const num=(f,v)=>{v=String(v||'').trim();if(!v)return NaN;if(f==='leu'||f==='plq')v=v.replace(/\./g,'');return parseFloat(v.replace(',','.'))};
+const ab=(f,v)=>{const n=num(f,v);return !isNaN(n)&&!!AB[f]&&AB[f](n)};
+function trend(p){const L=[...p.labs].sort((a,b)=>(a.d||'').localeCompare(b.d||'')),o=[];
+for(const f in NM){const v=L.filter(r=>String(r[f]||'').trim());if(!v.length)continue;const l=v[v.length-1][f];let s=NM[f]+' '+l;
+if(v.length>1){const a=num(f,v[v.length-2][f]),b=num(f,l);s=NM[f]+' '+v[v.length-2][f]+' → '+l+(b>a?' ↑':b<a?' ↓':' =')}o.push([s,ab(f,l)])}return o}
+const trendH=p=>trend(p).map(([s,b])=>`<span class="chip${b?' bad':''}">${esc(s)}</span>`).join('')||'<span class="mu">Sem resultados.</span>';
+
+const F=(p,k,l,t)=>{const v=esc(g(p,k)),a=t==='a';return `<div class="f${a?' w':''}"><label>${l}${a?`<textarea data-k="${k}" rows="2">${v}</textarea>`:`<input data-k="${k}" type="${t==='d'?'date':t==='n'?'number':'text'}"${t==='n'?' inputmode="numeric"':''} value="${v}">`}</label>${QK[k]?`<div class="qk">${QK[k].map(s=>`<button type="button" data-a="qk" data-k="${k}" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:''}</div>`};
+const sec=(t,b)=>`<details class="sec" open><summary>${t}</summary><div class="g">${b}</div></details>`;
+const W=h=>`<div class="f w">${h}</div>`;
+const labsT=p=>`<div class="sc"><table><tr>${LC.map(c=>`<th>${c[1]}</th>`).join('')}<th></th></tr>${p.labs.map((r,i)=>`<tr>${LC.map(c=>`<td><input class="${c[2]||!ab(c[0],r[c[0]])?'':'ab'}" type="${c[2]||'text'}"${c[2]?'':' inputmode="decimal"'} data-l="labs" data-i="${i}" data-f="${c[0]}" value="${esc(r[c[0]])}"></td>`).join('')}<td><button class="btn" data-a="del" data-l="labs" data-i="${i}">✕</button></td></tr>`).join('')}</table></div><button class="btn" data-a="add" data-l="labs">+ Novo resultado</button><div class="tr" id="tr">${trendH(p)}</div><p class="mu" style="font-size:12px">Valores fora da faixa ficam em vermelho. Setas comparam os dois últimos resultados.</p>`;
+const medsT=p=>p.meds.map((m,i)=>`<div class="row">${[['nome','Medicação'],['dose','Dose'],['freq','Freq. (8/8h)']].map(c=>`<input placeholder="${c[1]}" data-l="meds" data-i="${i}" data-f="${c[0]}" value="${esc(m[c[0]])}">`).join('')}<button data-a="del" data-l="meds" data-i="${i}">✕</button></div>`).join('')+`<button class="btn" data-a="add" data-l="meds">+ Medicação</button>`;
+const pendT=p=>p.pend.map((x,i)=>`<div class="row${x.done?' dn':''}"><input type="checkbox" data-l="pend" data-i="${i}" data-f="done"${x.done?' checked':''}><select data-l="pend" data-i="${i}" data-f="t">${['Exame','Especialidade','Tarefa'].map(o=>`<option${o===x.t?' selected':''}>${o}</option>`).join('')}</select><input placeholder="Ex.: TC tórax, parecer cardio, ajustar ATB…" data-l="pend" data-i="${i}" data-f="x" value="${esc(x.x)}"><button data-a="del" data-l="pend" data-i="${i}">✕</button></div>`).join('')+`<button class="btn" data-a="add" data-l="pend">+ Pendência</button>`;
+const histT=p=>p.hist.length?`<details class="sec"><summary>Evoluções anteriores (${p.hist.length})</summary><div class="hs">${[...p.hist].reverse().map(h=>`<p><b>${br(h.d)}</b> ${esc([h.eg,h.queixas,h.interc&&'Interc.: '+h.interc,h.vit&&h.vit.pa&&'PA '+h.vit.pa,h.vit&&h.vit.sat&&'SpO₂ '+h.vit.sat].filter(Boolean).join(' · '))}</p>`).join('')}</div></details>`:'';
+
+function ficha(p){const f=(k,l,t)=>F(p,k,l,t);
+return sec('1 · Identificação',f('leito','Leito')+f('nome','Nome / iniciais')+f('idade','Idade','n')+f('dtInt','Data de internação','d')+`<div class="f"><label>Dias de internação<div class="dih" id="dih">D${dih(p)}</div></label></div>`)+
+sec('2 · Admissão',f('motivo','Motivo da internação','a')+f('hda','História clínica resumida','a')+f('antec','Antecedentes','a')+f('alergias','Alergias')+f('diag','Diagnósticos (HD)','a'))+
+sec('3 · Evolução diária (24h)',f('eg','Estado geral')+f('dieta','Aceitação da dieta')+f('diurese','Diurese')+f('evac','Evacuações')+f('queixas','Queixas','a')+f('interc','Intercorrências nas últimas 24h','a')+W('<button class="btn" data-a="day">↻ Iniciar novo dia (arquiva a evolução atual)</button>'))+
+sec('4 · Exame físico',f('vit.pa','PA')+f('vit.fc','FC')+f('vit.fr','FR')+f('vit.tax','Tax °C')+f('vit.sat','SpO₂ %')+f('vit.o2','Suporte O₂')+f('vit.hgt','HGT')+f('ef.cv','Cardiovascular','a')+f('ef.resp','Respiratório','a')+f('ef.abd','Abdominal','a')+f('ef.neuro','Neurológico','a')+f('ef.ext','Extremidades','a'))+
+sec('5 · Exames complementares',W(labsT(p))+f('img','Imagem / outros exames','a'))+
+sec('6 · Medicações em uso',W(medsT(p)))+
+sec('7 · Avaliação e conduta',f('probs','Problemas ativos','a')+f('cond','Condutas médicas','a')+f('resp','Resposta ao tratamento','a'))+
+sec('8 · Pendências',W(pendT(p)))+histT(p)+`<button class="btn rd" data-a="rm">Excluir paciente</button>`}
+
+const chip=(t,bad)=>`<span class="chip${bad?' bad':''}">${esc(t)}</span>`;
+const sorted=()=>[...S.p].sort((a,b)=>(a.leito||'').localeCompare(b.leito||'',undefined,{numeric:true}));
+const card=p=>{const op=p.pend.filter(x=>!x.done).length;return `<div class="card" data-a="open" data-id="${p.id}"><div class="ch"><span class="bed">${esc(p.leito||'—')}</span><b>${esc(p.nome||'Sem nome')}</b><span class="mu">${p.idade?p.idade+'a':''}</span><span class="d">D${dih(p)}</span></div><div class="hd">${esc((p.diag||p.motivo||'').split('\n')[0])}</div>${p.vit.sat?chip('SpO₂ '+p.vit.sat+'%',num('',p.vit.sat)<92):''}${p.vit.tax?chip('Tax '+p.vit.tax,num('',p.vit.tax)>=37.8):''}${op?chip(op+' pend.'):''}${p.upd===TODAY?'':chip('atualizar hoje',1)}</div>`};
+const lista=()=>{const q=S.q.toLowerCase();return sorted().filter(p=>!q||(p.nome+p.leito+p.diag+p.motivo).toLowerCase().includes(q)).map(card).join('')||'<p class="mu">Nenhum paciente. Cadastre um novo ou carregue o exemplo.</p>'};
+const painel=()=>{const po=S.p.reduce((n,p)=>n+p.pend.filter(x=>!x.done).length,0),de=S.p.filter(p=>p.upd!==TODAY).length;
+return `<div class="bar"><input id="q" placeholder="Buscar leito, nome, diagnóstico…" value="${esc(S.q)}"><button class="btn pr" data-a="new">+ Paciente</button></div><p class="st">${S.p.length} pacientes · ${po} pendências abertas · ${de} sem atualização hoje</p><div class="grid" id="list">${lista()}</div><div class="foot"><button class="btn" data-a="all">▶ Resumo geral da visita</button><button class="btn" data-a="bk">Backup</button><button class="btn" data-a="demo">Carregar pacientes ENF 11</button></div>`};
+
+function sum(p){const L=[],a=(l,v)=>{v=String(v||'').trim().replace(/\n+/g,'; ');if(v)L.push([l,v])},v=p.vit,e=p.ef;
+L.push([`Leito ${p.leito||'—'} ·`,`${p.nome||'Sem nome'}, ${p.idade||'?'} anos — D${dih(p)} de internação${p.dtInt?' (desde '+br(p.dtInt)+')':''}.`]);
+a('Motivo:',p.motivo);a('Diagnósticos:',p.diag);a('HDA:',p.hda);a('Antecedentes:',p.antec);a('Alergias:',p.alergias);
+a('Últimas 24h:',[p.eg&&'EG '+p.eg,p.queixas&&'queixas: '+p.queixas,p.interc&&'intercorrências: '+p.interc,p.dieta&&'dieta: '+p.dieta,p.diurese&&'diurese: '+p.diurese,p.evac&&'evacuações: '+p.evac].filter(Boolean).join('; '));
+a('SSVV:',[v.pa&&'PA '+v.pa,v.fc&&'FC '+v.fc,v.fr&&'FR '+v.fr,v.tax&&'Tax '+v.tax,v.sat&&'SpO₂ '+v.sat+'%'+(v.o2?' em '+v.o2:''),v.hgt&&'HGT '+v.hgt].filter(Boolean).join(' | '));
+a('Exame físico:',[['ACV',e.cv],['AR',e.resp],['ABD',e.abd],['Neuro',e.neuro],['EXT',e.ext]].filter(x=>x[1]).map(x=>x[0]+': '+x[1]).join('; '));
+a('Laboratório:',trend(p).map(x=>x[0]).join(' | '));a('Imagem:',p.img);
+a('Em uso:',p.meds.filter(m=>m.nome).map(m=>[m.nome,m.dose,m.freq].filter(Boolean).join(' ')).join('; '));
+a('Problemas ativos:',p.probs);a('Condutas:',p.cond);a('Resposta ao tratamento:',p.resp);
+a('Pendências:',p.pend.filter(x=>!x.done&&x.x).map(x=>x.t+': '+x.x).join('; '));return L}
+const resumoV=()=>{const ps=S.id?S.p.filter(p=>p.id===S.id):sorted();return `<div class="sum" id="sm">${ps.map(p=>`<article>${sum(p).map(([a,b])=>`<p><b>${esc(a)}</b> ${esc(b)}</p>`).join('')}</article>`).join('')||'<p class="mu">Sem pacientes.</p>'}</div>`};
+
+function render(){const p=S.p.find(x=>x.id===S.id);let h,t;
+if(S.v==='ficha'&&p){t=`<button class="btn" data-a="home">←</button><b>${esc(p.leito||'Leito')} · ${esc(p.nome||'Novo paciente')}</b><span class="sp"></span><button class="btn pr" data-a="sum">Resumo</button>`;h=ficha(p)}
+else if(S.v==='resumo'){t=`<button class="btn" data-a="${S.id?'open':'home'}" data-id="${S.id||''}">←</button><b>Resumo para a visita</b><span class="sp"></span><button class="btn pr" data-a="copy">Copiar</button>`;h=resumoV()}
+else if(S.v==='bk'){t=`<button class="btn" data-a="home">←</button><b>Backup</b><span class="sp"></span><button class="btn pr" data-a="copy">Copiar</button>`;h=`<p class="mu">Os dados ficam só neste navegador. Copie o texto para guardar ou levar a outro aparelho; para restaurar, cole e toque em Importar.</p><textarea id="bk" rows="12" class="mono">${esc(JSON.stringify(S.p))}</textarea><p><button class="btn pr" data-a="imp">Importar (substitui tudo)</button></p>`}
+else{S.v='painel';t=`<b>🩺 Visita · Clínica Médica</b><span class="sp"></span><span class="mu">${br(TODAY)}</span>`;h=painel()}
+$('#top').innerHTML=t;$('#app').innerHTML=h}
+
+const LB=s=>s.trim().split('\n').map(r=>{const [d,hb,leu,plq,ur,cr,na,k,pcr]=r.split('|');return {d:'2026-'+d.split('/').reverse().join('-'),hb,leu,plq,ur,cr,na,k,pcr}});
+const DEMO=[
+{leito:'11-1',nome:'G.G.M.',idade:'69',dtInt:'2026-12-05',motivo:'Emese enegrecida há 2 dias, distensão e dor abdominal',hda:'Admitido na CM em 07/12. Neoplasia pouco diferenciada de coluna (sem sítio primário, sem tratamento), acamado há 1 mês por paraparesia. Dispneia progressiva, sugestivo de DPOC exacerbado. Leucocitose importante e PCR elevado na admissão. Cirurgia geral (regulação 05/12): SNG aberta, conduta conservadora, repetir TC em 48h.',antec:'Ex-tabagista, ex-etilista. LPP sacral e torácica (T3–T5). MUC: omeprazol, tramal, dexametasona 2x/dia',alergias:'Nega',diag:'Distensão de alças + dor abdominal\nDPOC exacerbado?\nLPP sacral com necrose',eg:'REG, LOTE, levemente dispneico, hipocorado 2+/4+, desidratado +/4+',queixas:'Dor dorsal (local de biópsia)',dieta:'Boa aceitação VO',diurese:'SVD, concentrada, sem grumos',evac:'Presente, fralda',vit:{sat:'90',o2:'AA'},ef:{cv:'RCR 2T, bulhas hipofonéticas, s/ sopros',resp:'MV ↓ globalmente, estertor grosso difuso, tiragem intercostal',abd:'RHA+, indolor, hipertimpânico, semi-globoso, sem VMG',neuro:'Lúcido e orientado',ext:'TEC <3s, sem edema, sem sinais de TVP'},labs:LB('05/12|10,5|26220|211000|93|0,78|132|4,0|185'),img:'TC abdome sup./pelve (07/12): colelitíase, distensão de alças com níveis hidroaéreos, hérnia hiatal, hipertrofia prostática',meds:[{nome:'Piperacilina-tazobactam'},{nome:'Omeprazol'},{nome:'Broncodilatadores'},{nome:'Laxativos'}],probs:'Distensão de alças\nInfecção / leucocitose\nDispneia — DPOC?\nLPP sacral e torácica',cond:'Escalonado ATB (Tazocin)\nBroncodilatadores\nMantidos laxativos e dispépticos\nComissão de pele e fisioterapia',pend:[{t:'Exame',x:'TC de tórax s/ contraste'},{t:'Exame',x:'Laudo da TC de abdome de 05/12'},{t:'Exame',x:'Laboratório de controle'},{t:'Especialidade',x:'Comissão de pele (LPP)'},{t:'Especialidade',x:'Fisioterapia'},{t:'Especialidade',x:'Cirurgia geral: repetir TC em 48h e reavaliar'}]},
+{leito:'11-2',nome:'G.F.S.',idade:'75',dtInt:'2026-12-05',motivo:'Constipação há ~11 dias e ausência de diurese por SVD (grumos)',hda:'Admitido na CM em 06/12. Neoplasia de bexiga com metástase intestinal, em cuidados paliativos. Alta recente (19/11) por LPP sacral infectada. Opioide contínuo. Febril na admissão.',antec:'HAS, psoríase, gastrite. MUC: trazodona, metadona, quetiapina',alergias:'Nega',diag:'Sepse de foco urinário e cutâneo?\nITU?\nInfecção de LPP sacral?\nNeoplasia de bexiga metastática, em paliação',eg:'EGR, LOTE, caquético, comprometido, pouco contactante',interc:'Febril na admissão',diurese:'SVD com grumos, urina concentrada',evac:'Ausente há 11 dias',vit:{pa:'100x80',fc:'81',fr:'16',sat:'98',o2:'CN 2 L/min'},ef:{cv:'RCR 2T, BNF s/ sopro',resp:'MV+ s/ RA',abd:'Flácido, RH+; escavado, RHA globalmente ↓, sem VMG/massas',neuro:'Consciente, orientado, pouco contactante',ext:'Livres, sem edema'},labs:LB('06/12|9|5290|187000|51,5|0,71|138|4,3|114,9'),meds:[{nome:'Piperacilina-tazobactam',freq:'mantido em 07/12'},{nome:'Morfina',dose:'BIC'},{nome:'Laxativos'},{nome:'Trazodona',freq:'MUC'},{nome:'Metadona',freq:'MUC'},{nome:'Quetiapina',freq:'MUC'}],probs:'Sepse? foco urinário/cutâneo\nConstipação — fecaloma/obstrução?\nSVD obstruída?\nDor — cuidados paliativos',cond:'ATB inicial: ceftriaxona + clindamicina (D0 05/12); mantido Tazocin\nAnalgesia contínua com morfina em BIC (conforto)\nMedidas laxativas e sintomáticas\nComissão de pele\nVigilância clínica e infecciosa',pend:[{t:'Exame',x:'Cultura de urina e hemocultura'},{t:'Exame',x:'Rotina laboratorial'},{t:'Especialidade',x:'Comissão de pele (LPP)'},{t:'Tarefa',x:'Investigar fecaloma / obstrução intestinal'},{t:'Tarefa',x:'Avaliar permeabilidade da SVD'},{t:'Tarefa',x:'Acompanhar função renal e débito urinário'}]},
+{leito:'11-3',nome:'A.J.O.F.',idade:'69',dtInt:'2026-12-04',motivo:'Edema, hiperemia e dor em hemiface direita com redução da acuidade visual e pico hipertensivo',hda:'Admitido no hospital em 04/12 e na CM em 05/12. HAS com uso irregular de losartana; sequelado de AVCi, acamado, fala incompreensível, deambula com andador. Suspeita de novo AVE: TC de crânio sem evento isquêmico agudo. Edema e hiperemia regrediram após controle pressórico. Diurese por SVD com grumos, hematúria e dor local.',antec:'HAS, sequelado de AVE (2–3 episódios). MUC: losartana (uso irregular)',alergias:'Nega',diag:'ITU\nAVE? (TC sem evento agudo)\nHAS',eg:'REG, LOTE, AAA, hidratado, normocorado, eupneico em AA, contactuante',queixas:'Dor local da SVD e dor abdominal; regressão de edema e hiperemia em hemiface D',diurese:'SVD com hematúria e grumos persistentes',vit:{pa:'116x70',fc:'81',fr:'16',tax:'36,9',sat:'96',o2:'AA'},ef:{cv:'RCR 2T, BNF, SS',resp:'MV+ em AHT, s/ RA',abd:'Flácido, RHA+, indolor à palpação',neuro:'Força MMSS grau 5, MMII grau 4; sem déficit focal evidente; hiperreflexia global; desvio lingual à E (XII); pupila E com fotomotor direto reduzido, D moderado; MOI/MOE preservados',ext:'Aquecidas, sem edema, TEC <2s'},labs:LB('05/12|14,3|3650|177000|44|1,26|144|3,7|\n06/12|13,4|3660|155000|46|1,19|145|3,6|6,0'),img:'TC crânio (05/12): AVE isquêmico crônico parietal E; atrofia córtico-subcortical; microangiopatia/leucoaraiose; ventrículos aumentados compatíveis com atrofia, sem sinais de HIC. EAS 06/12: nitrito +, sangue +++, leucócitos e hemácias incontáveis, bactérias aumentadas',meds:[{nome:'Ceftriaxona',freq:'D0 05/12 (1–7)'},{nome:'Clindamicina',freq:'D0 05/12 (1–7)'},{nome:'Ciprofloxacino',freq:'D0 07/12'},{nome:'Anlodipino',dose:'5 mg',freq:'1x/dia'},{nome:'Profilaxia secundária de AVCi'},{nome:'Profilaxia de TEV'},{nome:'Hidratação EV'}],probs:'ITU com hematúria (SVD)\nSuspeita de novo AVE — TC sem evento agudo\nHAS (pico hipertensivo)\nSequelas motoras e de fala',cond:'Retirar SVD\nIniciado ciprofloxacino (D0 07/12)\nECG para investigar arritmia (FA)\nMantidas profilaxia secundária de AVCi e de TEV\nTC de crânio de controle\nHidratação EV; anlodipino 5 mg 1x/dia',resp:'Regressão do edema e da hiperemia em hemiface direita após controle pressórico',pend:[{t:'Exame',x:'ECG (investigar FA)'},{t:'Exame',x:'TC de crânio de controle'},{t:'Exame',x:'Cultura de urina e sumário de urina (07/12)'},{t:'Tarefa',x:'Retirar SVD'}]},
+{leito:'11-4',nome:'J.O.S.',idade:'75',dtInt:'2026-12-04',motivo:'Dor abdominal e diarreia há 2 meses, náuseas, vômitos, inapetência e perda ponderal; queda com perda de consciência',hda:'Admitido no hospital em 04/12 e na CM em 06/12. Queda precedida de perda de consciência, possivelmente por diarreia/vômitos persistentes e astenia. "Gastrite" há ~4 meses após ingestão de peixe, com vômitos pós-prandiais, astenia e perda de 8–15 kg em 2 meses. EDA (set/26): gastrite enantematosa intensa, urease + para H. pylori; tratamento de 7 dias. Episódios de agitação e insônia. Nega febre, hematêmese e sangue nas fezes.',antec:'HAS, psoríase, gastrite. Herniorrafia inguinal há 10 anos. Vacinas atualizadas. Nega tabagismo e etilismo. MUC: enalapril, anlodipino',alergias:'Nega',diag:'GECA?\nH. pylori?\nPerda ponderal de etiologia a esclarecer (2 meses)',eg:'REG, LOTE, eupneico em AA',queixas:'Melhora das queixas abdominais; episódios de distensão após alimentação',dieta:'Boa aceitação VO',diurese:'Preservada',evac:'Preservada, sem diarreia',vit:{pa:'160x90',fc:'79',sat:'97',o2:'AA'},ef:{cv:'RCR 2T, BNF s/ sopro',resp:'MV+ s/ RA',abd:'Flácido, RHA+',neuro:'Lúcido e orientado',ext:'Livres, sem edema'},labs:LB('06/12|13,3|7170|213000|30,7|0,87|138|4,4|41'),img:'USG abdome (19/08): esteatose grau I, cisto hepático, cisto renal D. TC abdome s/ contraste (31/08): lesões hipodensas nodulares no fígado — seg. VI (2,0 cm), IV-B (1,6 cm), VII (1,5 cm); ateromatose aorto-ilíaca',meds:[{nome:'Ceftriaxona',dose:'1 g',freq:'D0 05/12 (1/7)'},{nome:'Metronidazol',dose:'5 mg/mL',freq:'D0 05/12 (1/7)'},{nome:'Esquema quádruplo para H. pylori',freq:'reiniciado'},{nome:'Profilaxia de TEV'}],probs:'Perda ponderal não intencional (8–15 kg em 2 meses)\nH. pylori com tratamento incompleto\nLesões hepáticas nodulares (TC 31/08)\nDiarreia/vômitos com síncope',cond:'Reinício do tratamento quádruplo para H. pylori\nMantida profilaxia de TEV\nTC de abdome total com contraste para investigar perda ponderal\nVigilância clínica, hemodinâmica e infecciosa',resp:'Melhora das queixas abdominais; sem diarreia',pend:[{t:'Exame',x:'TC de abdome total com contraste'}]},
+{leito:'11-5',nome:'C.C.A.S.',idade:'46',dtInt:'2026-10-21',motivo:'Insuficiência respiratória com sepse de foco pulmonar (21/10); internação prolongada',hda:'Admitido no hospital em 21/10 e na CM em 25/10. UTI em 21/10, 30/10 e 03/11 (taquicardia 150–250 bpm; rebaixamento de consciência). Internação recente por ITU e infecção de coto de amputação de MID. TC tórax 23/10: processo infeccioso em pulmão E. Diarreia (Bristol 7), suspeita de colite pseudomembranosa. ATB prévios: Tazocin (21/10), vancomicina (29/10), meropenem (27/11), vancomicina VO (24/11). Agitação; histórico de uso de entorpecentes (sic mãe).',antec:'HAS, DM, sequela de AVE, artrite reumatoide, amputação de MID',alergias:'Dipirona',diag:'Colite pseudomembranosa?\nSepse de foco pulmonar — superada\nPneumonia bacteriana — superada\nDPOC exacerbada — superada',eg:'Hemodinamicamente estável, sem DVA, eupneico, agitado',queixas:'Agitação',interc:'Sem novos episódios febris; aguarda parcial das culturas',dieta:'Por sonda nasoenteral',diurese:'Preservada, SVD, sem grumos',evac:'Diarreia Bristol 7, 3x nas últimas 12h (frequência em queda)',vit:{pa:'140x90',sat:'81',o2:'AA'},ef:{cv:'RCR 2T, BNF s/ sopros',resp:'MV+ em AHTX, crepitação bilateral',abd:'Flácido, indolor, RHA+',neuro:'Agitado; disartria',ext:'MID amputado: lesão em coto com bom aspecto, granulação, sem exposição óssea; lesão distal circular sem sinais flogísticos (vascular: seguimento clínico); dermatite ocre em MIE; TEC <3s. Lesão sacral grau 2, sem secreção purulenta'},labs:LB(`21/10|10,5|19790|370000|89,7|3,79|127|4,0|214
+23/10|8,0|15850|328000|109|2,17|135|2,7|162
+26/10|8,0|16800|439000|36,7|1,13|141|3,2|110
+27/10|8,0|14250|413000|33|1,16|139|3,0|68
+28/10|7,5|11690|447000|31|1,29|142|3,2|42
+30/10|8|11010|461000|25|0,89|||21,5
+02/11|8|12310|379000|25|1,19|||45
+04/11|8|17510|402000|35|1,62|||86,8
+09/11|8|14650|350000|30|1,61|151|2,5|
+11/11|9|14960|382000|41|2,23|144|2,22|89,8
+12/11|||||2,32||3,9|
+13/11|9|15790|396000|55|3,02|145|4,7|82,7
+15/11||||45|2,59|||
+16/11|9|15420|470000|38|2,72|138|3,6|63,7
+17/11||||40|2,68|||
+18/11|9|14760|480000|27|2,08|136|3,5|50
+23/11|9|9780|376000|26|1,75|133|3,9|71,5
+25/11|9,1|12080|422000|15,7|1,24|135|3,5|57
+27/11|9|14920|286000|33,9|1,77|132|3,9|77,9
+30/11|8,1|13080|414000|22|1,36|134|3,5|57
+07/12|9|12470|313000|31,5|0,96|136|3,8|9,7`),img:'TC tórax 30/11: pneumopatia inflamatória no LIE (23/10: processo infeccioso em pulmão E, pequeno derrame pleural E). TC crânio 23/10: hipoatenuação nucleocapsular D (possível injúria isquêmica aguda), lesões isquêmicas crônicas, ateromatose. Hemocultura e urocultura 23/10 sem crescimento; cultura 16/11 com leveduras, sem crescimento bacteriano. EAS 26/11: proteínas +, sangue +, leucócitos incontáveis, bactérias aumentadas',meds:[{nome:'Meropenem',freq:'D0 27/11'},{nome:'Metronidazol',freq:'D0 07/12'},{nome:'Vancomicina VO',freq:'D0 07/12, por 10 dias'},{nome:'Floratil'},{nome:'Diazepam',dose:'10 mg',freq:'0-0-1'},{nome:'Risperidona',dose:'2 mg',freq:'0-0-1'},{nome:'Baclofeno'},{nome:'Carbamazepina'}],probs:'Colite pseudomembranosa? (diarreia persistente)\nSpO₂ 81% em AA com crepitação bilateral (pneumopatia no LIE)\nAgitação\nLPP sacral grau 2 e lesão em coto de MID\nDor neuropática, contratura mandibular, trismo, distonia\nFunção renal: Cr 0,96 hoje (3,79 em 21/10)',cond:'Associado metronidazol (D0 07/12)\nProlongada vancomicina VO por 10 dias (D0 07/12)\nMantidos Floratil, meropenem (D0 27/11) e dieta constipante\nMantido diazepam 10 mg 0-0-1; prescrita risperidona 2 mg 0-0-1\nMantidos baclofeno e carbamazepina\nNefrologia (14/11): suspender losartana e HCTZ, evitar nefrotóxicos, monitorar função renal\nCirurgia vascular (16/11): tratamento clínico do coto\nVigilância clínica e infecciosa',resp:'Diarreia com redução de frequência; PCR 9,7 (era 57 em 30/11); Cr 0,96',pend:[{t:'Exame',x:'Hemoculturas e urocultura (rastreio infeccioso)'},{t:'Exame',x:'Parcial das culturas'},{t:'Tarefa',x:'Monitorizar função renal; losartana/HCTZ suspensos'}]},
+{leito:'11-6',nome:'V.M.S.',idade:'46',dtInt:'2026-11-09',motivo:'LPP sacral com exposição óssea, suspeita de síndrome de Fournier; choque hipovolêmico / sepse (09/11)',hda:'Admitido no hospital em 09/11 e na CM em 10/11 (readmissão 30/11). Paraplégico, acamado há 16 anos (trauma por desabamento de parede). LPP sacral com osteomielite (TC 13/11), abscesso perianal com debridamento (cirurgia geral 12/11). Anemia por sangramento da lesão; Coombs direto + e PAI + com prova cruzada incompatível, restringindo transfusão (hematologia 02/12). Urina também sai pela lesão; cistostomia. Aguarda regulação para serviço de maior complexidade.',antec:'Nega comorbidades e MUC. Paraplegia por trauma (16 anos)',alergias:'Nega',diag:'Choque hipovolêmico\nSepse de foco a esclarecer\nLPP sacral com osteomielite\nAbscesso perianal\nAnemia por sangramento ativo (Coombs direto +)\nGangrena de Fournier? (piora perineal/genital)',eg:'REG, LOTE, normocorado, hidratado, hemodinamicamente estável',queixas:'Sangramento da LPP à mudança de decúbito; dor intensa à manipulação sacral; tosse com dificuldade de expectoração; melhora da dor em flanco, das pápulas e do prurido',interc:'Acompanhante relata piora de lesão perineal/genital (hipótese de Fournier); sem febre',dieta:'Boa aceitação VO',diurese:'Por cistostomia, sem grumos',evac:'Preservadas',vit:{pa:'120x80',fc:'79',fr:'19',sat:'98',o2:'AA'},ef:{cv:'RCR 2T, BNF, SS',resp:'MV+ bilateral, ruídos adventícios em ápice',abd:'Plano, distendido, RHA ausentes, hipertimpânico, dor à palpação profunda em flancos D e FID, sem irritação peritoneal, Blumberg negativo',neuro:'Glasgow 15',ext:'TEC <3s; edema cacifo 4+/4+ em MMII bilateral'},labs:LB(`09/11|5,1|6460|291000|28|0,49|125|3,6|203
+12/11|7,8|8740|260000|35|0,49|134|2,8|196
+14/11|||||||3,7|
+15/11|6,0|6150|216000|28|0,72|133|3,5|209
+19/11|6,5|5680|198000|32,8|0,75|134|2,6|178
+21/11|||||||4,0|
+23/11|4,1|5860|232000|24,0|0,62|134|3,5|194
+24/11|4,1|34140|222000|||||
+27/11|6,0|9380|38000|57|0,77|136|2,8|211
+28/11|6,3|12000|35000|52|0,58|135|3,2|179
+29/11|6,0|11780|64000|50|0,54|135|2,9|189
+30/11|5,5|9840|104000|47,8|0,56|141|3,2|169,6
+01/12|5,6|7610|114000|||||
+04/12|5,0|5020|161000|29,0|0,41|140|3,3|136
+06/12|6,7|5270|177000|||||
+07/12|7,0|8740|204000|38|0,47|139|2,9|81,5`),img:'Coagulograma: INR 1,46 (10/11), 1,55 (15/11), 1,60 (19/11), 2,02 (30/11; AE 44,3%). 04/12: TGO 18, TGP 18, BT 0,35. ECG 04/12: sinusal, FC 90, PR curto, inversão de T em V1–V2, QRS alargado em D3. TC abdome/pelve (13/11): derrame pleural bilateral, líquido livre, esplenomegalia, lesão ulcerada sacrococcígea/perineal com destruição óssea e fraturas patológicas, provável osteomielite do sacro; displasia de quadril. Doppler venoso MID (23/11): sem alterações. Hemocultura 11/11: sem crescimento em 7 dias',meds:[{nome:'Meropenem',freq:'dose dobrada'},{nome:'Vancomicina'},{nome:'Potássio EV e VO'},{nome:'Ácido fólico',dose:'5 mg',freq:'1x/dia'},{nome:'Antialérgico',freq:'2x/dia'},{nome:'Nebulização'},{nome:'Corticoterapia',freq:'D1 03/12'}],probs:'LPP sacral com osteomielite / suspeita de Fournier\nAnemia por sangramento + Coombs direto + (transfusão restrita)\nSepse de foco a esclarecer\nHipocalemia (K 2,9)\nDistensão abdominal com RHA ausentes\nEdema de MMII 4+/4+',cond:'Avaliação da cirurgia geral do serviço\nReposição EV e oral de K (K 2,9)\nReitero regulação para múltiplos especialistas e serviço de maior complexidade\nAntialérgico aumentado para 2x/dia; mantidos ácido fólico, NBZ e corticoterapia (D1 03/12)\nMero dose dobrada + vanco\nAnticoagulante suspenso\nComissão de pele e fisioterapia\nHematologia (02/12): checar plaquetas, coagulograma c/ TTPA, fibrinogênio, TGO/TGP/BT/GGT/FA; Noripurum 2 amp em SF 0,9% 250 mL em dias alternados (5 infusões); ácido fólico; vit. B12/complexo B',resp:'Melhora após transfusão (Hb 5,0 em 04/12 → 7,0 em 07/12); melhora de pápulas e prurido; melhora da dor em flanco',pend:[{t:'Especialidade',x:'Cirurgia geral do serviço (solicitada)'},{t:'Especialidade',x:'Regulação: serviço de maior complexidade / múltiplos especialistas'},{t:'Exame',x:'Coagulograma c/ TTPA, fibrinogênio, TGO/TGP/BT/GGT/FA (sugestão hematologia)'},{t:'Tarefa',x:'Repor K+ (2,9)'},{t:'Tarefa',x:'Avaliar piora perineal/genital — Fournier?'}]}];
+
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,d=b.dataset,p=S.p.find(x=>x.id===S.id);let nav=1;
+if(a==='open'){S.v='ficha';S.id=d.id}
+else if(a==='home'){S.v='painel';S.id=null}
+else if(a==='new'){const n=newP();S.p.push(n);S.v='ficha';S.id=n.id}
+else if(a==='sum')S.v='resumo';
+else if(a==='all'){S.v='resumo';S.id=null}
+else if(a==='bk')S.v='bk';
+else if(a==='demo')DEMO.forEach(x=>{if(!S.p.some(q=>q.nome===x.nome))S.p.push({...newP(),...x})});
+else if(a==='add'&&p){p[d.l].push(d.l==='labs'?{d:TODAY}:d.l==='pend'?{t:'Exame',x:''}:{});nav=0}
+else if(a==='del'&&p){p[d.l].splice(+d.i,1);nav=0}
+else if(a==='qk'&&p){const el=$(`[data-k="${d.k}"]`),c=el.value.trim();el.value=c?c+'; '+d.s:d.s;st(p,d.k,el.value);p.upd=TODAY;save();return}
+else if(a==='day'&&p){p.hist.push({d:p.upd||TODAY,eg:p.eg,queixas:p.queixas,interc:p.interc,vit:{...p.vit}});p.queixas='';p.interc='';p.vit={};p.upd='';nav=0}
+else if(a==='rm'&&p){if(!d.c){b.dataset.c=1;b.textContent='Toque de novo para confirmar a exclusão';return}S.p=S.p.filter(x=>x.id!==S.id);S.v='painel';S.id=null}
+else if(a==='copy'){const el=S.v==='bk'?$('#bk'):$('#sm'),t=S.v==='bk'?el.value:el.innerText;try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(_){if(el.select)el.select();else{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}b.textContent='Selecionado'}return}
+else if(a==='imp'){try{const j=JSON.parse($('#bk').value);if(!Array.isArray(j))throw 0;S.p=j.map(x=>({...newP(),...x}));S.v='painel'}catch(_){b.textContent='Texto inválido';return}}
+else return;
+save();render();if(nav)scrollTo(0,0)});
+
+document.addEventListener('input',e=>{const t=e.target,p=S.p.find(x=>x.id===S.id);
+if(t.id==='q'){S.q=t.value;$('#list').innerHTML=lista();return}
+if(!p)return;const v=t.type==='checkbox'?t.checked:t.value,D=t.dataset;
+if(D.k){st(p,D.k,v);if(D.k==='dtInt')$('#dih').textContent='D'+dih(p)}
+else if(D.l){p[D.l][+D.i][D.f]=v;if(D.l==='labs'){if(D.f!=='d')t.classList.toggle('ab',ab(D.f,v));$('#tr').innerHTML=trendH(p)}if(D.l==='pend'&&D.f==='done')t.closest('.row').classList.toggle('dn',v)}
+else return;p.upd=TODAY;save()});
+try{if(localStorage.getItem('visita-seed')!=='v2'){DEMO.forEach(x=>{const i=S.p.findIndex(q=>q.nome===x.nome),n={...newP(),...x};if(i<0)S.p.push(n);else if(!S.p[i].upd){n.id=S.p[i].id;S.p[i]=n}});localStorage.setItem('visita-seed','v2');save()}}catch(e){}
+render();
+</script></body></html>
